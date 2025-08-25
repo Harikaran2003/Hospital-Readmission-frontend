@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary: medical blue */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb; /* requested */
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  /* Success: teal/green */
+  --color-success-600: #059669;
+
+  /* Warning: amber */
+  --color-warning-600: #f59e0b;
+}
+
+@utility shadow-soft {
+  @apply shadow-sm shadow-gray-200;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-[#f0f7ff] text-gray-900 antialiased;
+}
+
+/* Dark mode */
+.dark body {
+  @apply bg-[#0b1220] text-gray-100;
+}
+
+/* Card and interactive defaults */
+.card-base { @apply rounded-2xl bg-white shadow-soft border border-gray-100; }
+.card-dark { @apply rounded-2xl bg-[#0f172a] shadow-soft border border-white/5; }
+.btn-primary { @apply rounded-lg bg-primary-600 text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2; }
+.btn-ghost { @apply rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500; }
+.btn-dark { @apply rounded-lg text-gray-100 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-primary-400; }
+
+/* Subtle background gradient helper */
+.bg-hospital {
+  /* Layer 1: soft medical gradient from light blue to soft gray */
+  background-image:
+    linear-gradient(180deg, #f0f7ff 0%, #f5f7fa 60%, #ffffff 100%),
+    /* Layer 2: faint geometric grid pattern (very low opacity) */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 32 32' opacity='0.04'><g fill='none' stroke='%23000000'><path d='M0 16H32M16 0V32'/></g></svg>");
+  background-repeat: repeat;
+  background-size: auto, 64px 64px;
+}
+
+.dark .bg-hospital { background-image: radial-gradient(1200px 600px at -10% -10%, #0ea5e966 0%, transparent 60%), radial-gradient(1000px 500px at 110% -10%, #10b9814d 0%, transparent 60%); }
+
+/* Card entrance micro-animation */
+@keyframes cardIn {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-card { animation: cardIn 420ms ease-out both; }
